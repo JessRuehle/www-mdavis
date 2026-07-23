@@ -1,8 +1,93 @@
 {% extends "base.html" %}
+{% load static %}
 
-{% block title %}Home · www-mdavis{% endblock %}
+{% block title %}Davis{% endblock %}
+{% block meta_description %}Thoughtful, handmade work — grounded in craft.{% endblock %}
 
 {% block content %}
-  <h1>www-mdavis</h1>
-  <p>Django project scaffold is up and running.</p>
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="{% static 'img/family 2006.jpg' %}" alt="" class="hero__bg-img">
+    <img src="{% static 'img/family 2008.jpg' %}" alt="" class="hero__bg-img">
+    <img src="{% static 'img/family 2013.jpg' %}" alt="" class="hero__bg-img">
+    <img src="{% static 'img/family 2018.jpg' %}" alt="" class="hero__bg-img">
+    <img src="{% static 'img/family 2022.jpg' %}" alt="" class="hero__bg-img">
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <p class="eyebrow">Est. 2026</p>
+    <h1>Welcome to Our Family</h1>
+    <p class="hero__lede">Davis &middot; Phillips &middot; Berkowitz &middot; Young &middot; Lindsey &middot; Collins &middot; Brown &middot; Miller</p>
+    <div class="hero__actions">
+      <a href="#contact" class="button button--primary">Calendar</a>
+      <a href="#work" class="button button--ghost">Gallery</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__text">
+      <p class="eyebrow">About</p>
+      <h2>A different pace.</h2>
+      <p>
+        Every piece starts with a material, not a deadline. We take the
+        time a thing actually needs — nothing rushed, nothing wasted —
+        and let that show in the result.
+      </p>
+      <p>
+        Small batches. Local sourcing where we can. Work built to be
+        used for a long time, not replaced next season.
+      </p>
+    </div>
+    <div class="about__stats">
+      <div class="stat">
+        <span class="stat__number">12</span>
+        <span class="stat__label">years in practice</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">300+</span>
+        <span class="stat__label">pieces made by hand</span>
+      </div>
+      <div class="stat">
+        <span class="stat__number">100%</span>
+        <span class="stat__label">natural materials</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="work">
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2>The work.</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="card__mark" aria-hidden="true"></span>
+        <h3>Design</h3>
+        <p>Forms shaped by material and use, not trend — built to age well.</p>
+      </article>
+      <article class="card">
+        <span class="card__mark card__mark--terracotta" aria-hidden="true"></span>
+        <h3>Craft</h3>
+        <p>Made by hand, in small runs, with techniques passed down and refined.</p>
+      </article>
+      <article class="card">
+        <span class="card__mark card__mark--sage" aria-hidden="true"></span>
+        <h3>Care</h3>
+        <p>Repair over replacement. We stand behind everything that leaves the shop.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap cta__inner">
+    <h2>Let's make something.</h2>
+    <p>Tell us what you're working on — we'd love to hear about it.</p>
+    <a href="mailto:hello@davis.example" class="button button--light">Say hello</a>
+  </div>
+</section>
+
 {% endblock %}
