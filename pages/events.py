@@ -1,0 +1,18 @@
+RECURRING_EVENTS = [
+    (10, 14, "Jessica Miller's Birthday"),
+    (5, 6, "Nick Miller's Birthday"),
+    (3, 20, "Brian Davis' Birthday"),
+    (12, 18, "Lily Davis' Birthday"),
+    (10, 2, "Josh Davis' Birthday"),
+    (3, 25, "Gabby Davis' Birthday"),
+    (8, 28, "Susie Davis' Birthday"),
+    (8, 25, "Eric Davis' Birthday"),
+    (2, 13, "Matt Davis' Birthday"),
+    (9, 6, "Stacy Davis' Birthday"),
+    (6, 20, "Johanna Davis' Birthday"),
+    (9, 19, "Kelsey Kramer's Birthday"),
+    (9, 26, "Brian Kramer's Birthday"),
+    (8, 20, "EJ Davis' Birthday"),
+    (4, 9, "Greg Davis' Birthday"),
+    (2, 27, "Bizzy Davis' Birthday"),
+]

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load pages_extras %}
+
+{% block title %}Calendar{% endblock %}
+{% block meta_description %}{% endblock %}
+
+{% block content %}
+
+<section class="section">
+  <div class="wrap">
+    <h1>Calendar</h1>
+    <div class="calendar">
+      <div class="calendar__header">
+        <a href="{% url 'pages:calendar' year=prev_year month=prev_month %}" class="calendar__nav" aria-label="Previous month">&larr;</a>
+        <p class="eyebrow calendar__month">{{ month_name }}</p>
+        <a href="{% url 'pages:calendar' year=next_year month=next_month %}" class="calendar__nav" aria-label="Next month">&rarr;</a>
+      </div>
+      <div class="calendar__weekdays">
+        {% for label in weekday_labels %}
+          <span>{{ label }}</span>
+        {% endfor %}
+      </div>
+      <div class="calendar__grid">
+        {% for week in weeks %}
+          {% for day in week %}
+            {% if day == 0 %}
+              <span class="calendar__day calendar__day--empty"></span>
+            {% else %}
+              {% with event_titles=events_by_day|dict_get:day %}
+                <span class="calendar__day{% if day == today_day %} calendar__day--today{% endif %}{% if event_titles %} calendar__day--event{% endif %}"{% if event_titles %} data-tooltip="{{ event_titles|join:', ' }}" tabindex="0"{% endif %}>
+                  {{ day }}
+                  {% if event_titles %}<span class="calendar__day-dot" aria-hidden="true"></span>{% endif %}
+                </span>
+              {% endwith %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="events">
+  <div class="wrap">
+    <div class="cards cards--events">
+      {% for day, title in month_events %}
+        <article class="card">
+          <span class="card__mark card__mark--terracotta" aria-hidden="true"></span>
+          <h3>{{ title }}</h3>
+          <p>{{ month_label }} {{ day }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
